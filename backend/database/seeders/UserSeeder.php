@@ -1,0 +1,60 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Department;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class UserSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $informatique = Department::where('code', 'INFO')->first();
+        $administration = Department::where('code', 'ADMIN')->first();
+
+        $users = [
+            [
+                'first_name' => 'RH',
+                'last_name' => 'ENAA',
+                'email' => 'rh@enaa.ma',
+                'role' => 'hr',
+                'department_id' => $administration?->id,
+            ],
+            [
+                'first_name' => 'Manager',
+                'last_name' => 'ENAA',
+                'email' => 'manager@enaa.ma',
+                'role' => 'manager',
+                'department_id' => $informatique?->id,
+            ],
+            [
+                'first_name' => 'Employee',
+                'last_name' => 'ENAA',
+                'email' => 'employee@enaa.ma',
+                'role' => 'employee',
+                'department_id' => $informatique?->id,
+            ],
+            [
+                'first_name' => 'Trainer',
+                'last_name' => 'ENAA',
+                'email' => 'trainer@enaa.ma',
+                'role' => 'trainer',
+                'department_id' => $informatique?->id,
+            ],
+        ];
+
+        foreach ($users as $data) {
+            $user = User::create([
+                'first_name' => $data['first_name'],
+                'last_name' => $data['last_name'],
+                'email' => $data['email'],
+                'password' => Hash::make('password'),
+                'department_id' => $data['department_id'],
+            ]);
+
+            $user->assignRole($data['role']);
+        }
+    }
+}

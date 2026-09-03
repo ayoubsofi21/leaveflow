@@ -4,38 +4,38 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class LeaveType extends Model
+class LeaveBalance extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'code',
-        'description',
-        'requires_document',
-        'requires_balance',
-        'monthly_acquisition',
-        'is_active',
+        'user_id',
+        'leave_type_id',
+        'year',
+        'allocated_days',
+        'used_days',
+        'remaining_days',
     ];
 
     protected function casts(): array
     {
         return [
-            'requires_document' => 'boolean',
-            'requires_balance' => 'boolean',
-            'is_active' => 'boolean',
-            'monthly_acquisition' => 'decimal:2',
+            'year' => 'integer',
+            'allocated_days' => 'decimal:2',
+            'used_days' => 'decimal:2',
+            'remaining_days' => 'decimal:2',
         ];
     }
 
-    public function leaveRequests()
+    public function user(): BelongsTo
     {
-        return $this->hasMany(LeaveRequest::class);
+        return $this->belongsTo(User::class);
     }
 
-    public function balances()
+    public function leaveType(): BelongsTo
     {
-        return $this->hasMany(LeaveBalance::class);
+        return $this->belongsTo(LeaveType::class);
     }
 }
