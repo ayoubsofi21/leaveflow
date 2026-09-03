@@ -6,6 +6,8 @@ use App\Models\LeaveRequest;
 use App\Models\LeaveBalance;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Models\User;
+use App\Notifications\LeaveRequestStatusNotification;
 
 class WorkflowEngineService
 {
@@ -29,7 +31,15 @@ class WorkflowEngineService
             'status' => 'pending_hr',
             'manager_approved_at' => now(),
         ]);
-
+        $hrUsers = User::role('hr')->get();
+        foreach ($hrUsers as $hr) {
+            $hr->notify(
+                new LeaveRequestStatusNotification(
+                    $leaveRequest->load('leaveType'),
+                    'Une demande de congé a été approuvée par le manager et nécessite votre validation.'
+                )
+            );
+        }
         return $leaveRequest->fresh();
     }
 
@@ -54,7 +64,12 @@ class WorkflowEngineService
             'status' => 'rejected_manager',
             'manager_comment' => $comment,
         ]);
-
+        $leaveRequest->user->notify(
+            new LeaveRequestStatusNotification(
+                $leaveRequest->load('leaveType'),
+                'Votre demande de congé a été rejetée par votre manager.'
+            )
+        );
         return $leaveRequest->fresh();
     }
 
@@ -109,7 +124,12 @@ class WorkflowEngineService
                 'status' => 'approved',
                 'hr_approved_at' => now(),
             ]);
-
+            $leaveRequest->user->notify(
+                new LeaveRequestStatusNotification(
+                    $leaveRequest->load('leaveType'),
+                    'Votre demande de congé a été approuvée par les ressources humaines.'
+                )
+            );
             return $leaveRequest->fresh();
         });
     }
@@ -130,7 +150,12 @@ class WorkflowEngineService
             'status' => 'rejected_hr',
             'hr_comment' => $comment,
         ]);
-
+        $leaveRequest->user->notify(
+            new LeaveRequestStatusNotification(
+                $leaveRequest->load('leaveType'),
+                'Votre demande de congé a été rejetée par les ressources humaines.'
+            )
+        );
         return $leaveRequest->fresh();
     }
 }

@@ -7,6 +7,7 @@ use App\Models\LeaveRequest;
 use App\Services\LeaveCalculatorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Notifications\LeaveRequestStatusNotification;
 
 class LeaveRequestController extends Controller
 {
@@ -44,7 +45,14 @@ class LeaveRequestController extends Controller
             'duration' => $duration,
             'status' => 'pending_manager',
         ]);
-
+        if ($user->manager) {
+            $user->manager->notify(
+                new LeaveRequestStatusNotification(
+                    $leaveRequest->load('leaveType'),
+                    'Une nouvelle demande de congé nécessite votre validation.'
+                )
+            );
+        }
         return response()->json([
             'message' => 'Demande de congé créée avec succès.',
             'leave_request' => [

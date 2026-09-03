@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\HrApprovalController;
 use App\Http\Controllers\Api\LeaveBalanceController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\CalendarController;
+use App\Http\Controllers\Api\NotificationController;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -97,5 +98,27 @@ Route::middleware('auth:sanctum')->group(function () {
     [CalendarController::class, 'all']
     );
 
+    Route::prefix('notifications')->group(function () {
 
+        Route::get(
+            '/',
+            [NotificationController::class, 'index']
+        );
+
+        Route::get(
+            '/unread',
+            [NotificationController::class, 'unread']
+        );
+
+        Route::post(
+            '/{notification}/read',
+            [NotificationController::class, 'markAsRead']
+        );
+
+        Route::post(
+            '/read-all',
+            [NotificationController::class, 'markAllAsRead']
+        );
+
+    });
 });
