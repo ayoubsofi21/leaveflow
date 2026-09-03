@@ -5,37 +5,37 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class LeaveType extends Model
+class LeaveRequest extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'code',
-        'description',
-        'requires_document',
-        'requires_balance',
-        'monthly_acquisition',
-        'is_active',
+        'user_id',
+        'leave_type_id',
+        'start_date',
+        'end_date',
+        'period_type',
+        'reason',
+        'duration',
+        'status',
     ];
 
     protected function casts(): array
     {
         return [
-            'requires_document' => 'boolean',
-            'requires_balance' => 'boolean',
-            'is_active' => 'boolean',
-            'monthly_acquisition' => 'decimal:2',
+            'start_date' => 'date',
+            'end_date' => 'date',
+            'duration' => 'decimal:2',
         ];
     }
 
-    public function leaveRequests()
+    public function user()
     {
-        return $this->hasMany(LeaveRequest::class);
+        return $this->belongsTo(User::class);
     }
 
-    public function balances()
+    public function leaveType()
     {
-        return $this->hasMany(LeaveBalance::class);
+        return $this->belongsTo(LeaveType::class);
     }
 }
