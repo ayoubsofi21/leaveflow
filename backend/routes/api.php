@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LeaveRequestController;
 use App\Http\Controllers\Api\ManagerApprovalController;
 use App\Http\Controllers\Api\HrApprovalController;
+use App\Http\Controllers\Api\LeaveBalanceController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\CalendarController;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -72,6 +75,27 @@ Route::middleware('auth:sanctum')->group(function () {
             [HrApprovalController::class, 'reject']
         );
     });
+    // Employee dashboard
+    Route::get(
+        '/dashboard/employee',
+        [DashboardController::class, 'employee']
+    );
+
+    // Leave balances
+    Route::get(
+        '/leave-balances',
+        [LeaveBalanceController::class, 'index']
+    );
+
+    // Manager team calendar
+    Route::get(
+        '/calendar/team',
+        [CalendarController::class, 'team']
+    );
+    Route::get(
+    '/calendar/all',
+    [CalendarController::class, 'all']
+    );
 
 
 });
