@@ -118,7 +118,7 @@ function Navbar({ onMobileMenu }) {
         fixed left-0 right-0 top-0 z-30 h-20
         border-b border-slate-200
         bg-white/80 backdrop-blur-xl
-        lg:left-[250px]
+        full
       "
     >
       <div className="flex h-full items-center justify-between px-4 sm:px-6">
