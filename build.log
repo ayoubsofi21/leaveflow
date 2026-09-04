@@ -1,0 +1,701 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image enaaleave-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 957B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/php:8.3-cli
+#3 ...
+
+#4 [auth] library/php:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/composer:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/composer:2
+#6 DONE 1.7s
+
+#3 [internal] load metadata for docker.io/library/php:8.3-cli
+#3 DONE 2.3s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 FROM docker.io/library/composer:2@sha256:d8f6343d3fae98107426bc49163ccad46ef85aabd4a27d80a74401fab4aba332
+#9 resolve docker.io/library/composer:2@sha256:d8f6343d3fae98107426bc49163ccad46ef85aabd4a27d80a74401fab4aba332 0.0s done
+#9 DONE 0.1s
+
+#10 [stage-0 1/9] FROM docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 resolve docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 ...
+
+#9 FROM docker.io/library/composer:2@sha256:d8f6343d3fae98107426bc49163ccad46ef85aabd4a27d80a74401fab4aba332
+#9 CACHED
+
+#10 [stage-0 1/9] FROM docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 resolve docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971 0.1s done
+#10 sha256:35a88a8046154f7a2c5e298dfea89fca96ec387a63adc54b085199fa2add0bf1 247B / 247B 0.2s done
+#10 sha256:fcea7b7b24f32d19ca68eddd23f1a840abe607eccdc86e79041a4dce66a6f31a 251B / 251B 0.3s done
+#10 sha256:9276c10235a910b152e21cd3d582ff7ade855956f0a26217c6f5e1810b5f42cd 0B / 2.45kB 0.2s
+#10 sha256:5376ff2452fd24fc1e3ce215928fee1356cac8018a780e470d3b8e7b6d9ea426 0B / 489B 0.2s
+#10 sha256:9276c10235a910b152e21cd3d582ff7ade855956f0a26217c6f5e1810b5f42cd 2.45kB / 2.45kB 0.4s done
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 0B / 20.23MB 0.2s
+#10 sha256:5376ff2452fd24fc1e3ce215928fee1356cac8018a780e470d3b8e7b6d9ea426 489B / 489B 0.4s done
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 0B / 12.76MB 0.2s
+#10 sha256:00f344a18c1f639d4cb1aaec5f55fca1d97aef51fd51a17dadea4819e8400311 0B / 223B 0.2s
+#10 sha256:00f344a18c1f639d4cb1aaec5f55fca1d97aef51fd51a17dadea4819e8400311 223B / 223B 0.2s done
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 0B / 117.84MB 0.2s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 1.05MB / 20.23MB 0.6s
+#10 sha256:976c8720326f06106d45d2b4d261dadb5e7b1580d8693cced1dd32be07978577 0B / 226B 0.2s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 4.19MB / 20.23MB 0.8s
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 1.05MB / 12.76MB 0.6s
+#10 sha256:976c8720326f06106d45d2b4d261dadb5e7b1580d8693cced1dd32be07978577 226B / 226B 0.3s done
+#10 extracting sha256:976c8720326f06106d45d2b4d261dadb5e7b1580d8693cced1dd32be07978577
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 7.34MB / 20.23MB 0.9s
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 3.15MB / 12.76MB 0.8s
+#10 extracting sha256:976c8720326f06106d45d2b4d261dadb5e7b1580d8693cced1dd32be07978577 0.1s done
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 8.67MB / 20.23MB 1.1s
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 6.29MB / 12.76MB 1.1s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 10.49MB / 20.23MB 1.2s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 11.53MB / 20.23MB 1.4s
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 9.44MB / 12.76MB 1.4s
+#10 ...
+
+#8 [internal] load build context
+#8 transferring context: 69.52MB 2.1s done
+#8 DONE 2.3s
+
+#10 [stage-0 1/9] FROM docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 12.58MB / 20.23MB 1.5s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 14.68MB / 20.23MB 1.7s
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 11.53MB / 12.76MB 1.7s
+#10 sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 12.76MB / 12.76MB 1.8s done
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 16.78MB / 20.23MB 2.0s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 6.29MB / 117.84MB 1.8s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 18.87MB / 20.23MB 2.1s
+#10 sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 20.23MB / 20.23MB 2.3s done
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 12.58MB / 117.84MB 2.6s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 18.87MB / 117.84MB 3.0s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 26.21MB / 117.84MB 3.5s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 34.60MB / 117.84MB 3.9s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 41.94MB / 117.84MB 4.5s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 48.23MB / 117.84MB 5.1s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 54.53MB / 117.84MB 5.9s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 60.82MB / 117.84MB 6.5s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 67.11MB / 117.84MB 7.2s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 73.40MB / 117.84MB 7.8s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 79.69MB / 117.84MB 8.6s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 85.98MB / 117.84MB 9.2s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 93.32MB / 117.84MB 9.9s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 99.52MB / 117.84MB 11.1s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 105.91MB / 117.84MB 12.0s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 113.25MB / 117.84MB 12.9s
+#10 sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 117.84MB / 117.84MB 13.5s done
+#10 extracting sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c
+#10 extracting sha256:cf0d5026d636ba9f8d253e3a1faae56c99812ed613154c5640cdf0ad6dcca75c 3.0s done
+#10 DONE 17.6s
+
+#10 [stage-0 1/9] FROM docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 extracting sha256:00f344a18c1f639d4cb1aaec5f55fca1d97aef51fd51a17dadea4819e8400311 0.0s done
+#10 extracting sha256:104372fff31ee8c25b7831bf7be5bd999d8a54a5a2caffe501a23f61ce33d911 0.1s done
+#10 DONE 17.7s
+
+#10 [stage-0 1/9] FROM docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 extracting sha256:5376ff2452fd24fc1e3ce215928fee1356cac8018a780e470d3b8e7b6d9ea426 0.0s done
+#10 extracting sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b
+#10 extracting sha256:e54338514faa7f2f526fce77354a99433e12020174ebd6e528115217c895112b 0.8s done
+#10 DONE 18.6s
+
+#10 [stage-0 1/9] FROM docker.io/library/php:8.3-cli@sha256:6cb44388b6ffc8c9a35b4cfdf518d0565e0cf9150e479add338b498874d7e971
+#10 extracting sha256:9276c10235a910b152e21cd3d582ff7ade855956f0a26217c6f5e1810b5f42cd 0.0s done
+#10 extracting sha256:fcea7b7b24f32d19ca68eddd23f1a840abe607eccdc86e79041a4dce66a6f31a 0.0s done
+#10 extracting sha256:35a88a8046154f7a2c5e298dfea89fca96ec387a63adc54b085199fa2add0bf1 0.0s done
+#10 DONE 18.7s
+
+#11 [stage-0 2/9] WORKDIR /var/www
+#11 DONE 0.2s
+
+#12 [stage-0 3/9] RUN apt-get update && apt-get install -y     git     unzip     curl     libpng-dev     libjpeg-dev     libfreetype6-dev     libzip-dev     && docker-php-ext-configure gd --with-freetype --with-jpeg     && docker-php-ext-install         pdo_mysql         mbstring         exif         pcntl         bcmath         gd         zip     && apt-get clean     && rm -rf /var/lib/apt/lists/*
+#12 0.955 Hit:1 http://deb.debian.org/debian trixie InRelease
+#12 0.990 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#12 1.042 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#12 1.120 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9673 kB]
+#12 1.529 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [4412 B]
+#12 1.569 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [251 kB]
+#12 2.386 Fetched 10.0 MB in 2s (5564 kB/s)
+#12 2.386 Reading package lists...
+#12 3.100 Reading package lists...
+#12 3.819 Building dependency tree...
+#12 4.031 Reading state information...
+#12 4.450 curl is already the newest version (8.14.1-2+deb13u4).
+#12 4.450 The following additional packages will be installed:
+#12 4.450   bzip2-doc git-man less libbrotli-dev libbz2-dev libcbor0.10
+#12 4.450   libcurl3t64-gnutls libedit2 liberror-perl libexpat1 libfido2-1 libfreetype6
+#12 4.451   libjpeg62-turbo libjpeg62-turbo-dev libngtcp2-16 libngtcp2-crypto-gnutls8
+#12 4.454   libpng-tools libpng16-16t64 libx11-6 libx11-data libxau6 libxcb1 libxdmcp6
+#12 4.456   libxext6 libxmuu1 libzip5 openssh-client xauth zipcmp zipmerge ziptool
+#12 4.456   zlib1g-dev
+#12 4.460 Suggested packages:
+#12 4.460   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#12 4.460   git-svn freetype2-doc keychain libpam-ssh monkeysphere ssh-askpass zip
+#12 4.696 The following NEW packages will be installed:
+#12 4.697   bzip2-doc git git-man less libbrotli-dev libbz2-dev libcbor0.10
+#12 4.697   libcurl3t64-gnutls libedit2 liberror-perl libexpat1 libfido2-1
+#12 4.697   libfreetype-dev libfreetype6 libjpeg-dev libjpeg62-turbo libjpeg62-turbo-dev
+#12 4.699   libngtcp2-16 libngtcp2-crypto-gnutls8 libpng-dev libpng-tools libpng16-16t64
+#12 4.699   libx11-6 libx11-data libxau6 libxcb1 libxdmcp6 libxext6 libxmuu1 libzip-dev
+#12 4.701   libzip5 openssh-client unzip xauth zipcmp zipmerge ziptool zlib1g-dev
+#12 4.916 0 upgraded, 38 newly installed, 0 to remove and 4 not upgraded.
+#12 4.916 Need to get 19.2 MB of archives.
+#12 4.916 After this operation, 75.8 MB of additional disk space will be used.
+#12 4.916 Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libexpat1 amd64 2.8.3-1~deb13u1 [123 kB]
+#12 4.997 Get:2 http://deb.debian.org/debian trixie/main amd64 less amd64 668-1 [161 kB]
+#12 5.022 Get:3 http://deb.debian.org/debian trixie/main amd64 libedit2 amd64 3.1-20250104-1 [93.8 kB]
+#12 5.025 Get:4 http://deb.debian.org/debian trixie/main amd64 libcbor0.10 amd64 0.10.2-2 [28.3 kB]
+#12 5.027 Get:5 http://deb.debian.org/debian trixie/main amd64 libfido2-1 amd64 1.15.0-1+b1 [78.7 kB]
+#12 5.029 Get:6 http://deb.debian.org/debian trixie/main amd64 openssh-client amd64 1:10.0p1-7+deb13u4 [990 kB]
+#12 5.098 Get:7 http://deb.debian.org/debian trixie/main amd64 bzip2-doc all 1.0.8-6 [505 kB]
+#12 5.139 Get:8 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+#12 5.142 Get:9 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+#12 5.143 Get:10 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u4 [384 kB]
+#12 5.161 Get:11 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+#12 5.221 Get:12 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#12 5.386 Get:13 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+#12 5.851 Get:14 http://deb.debian.org/debian trixie/main amd64 libbrotli-dev amd64 1.1.0-2+b7 [316 kB]
+#12 5.863 Get:15 http://deb.debian.org/debian trixie/main amd64 libbz2-dev amd64 1.0.8-6 [31.4 kB]
+#12 5.884 Get:16 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u5 [283 kB]
+#12 5.895 Get:17 http://deb.debian.org/debian trixie/main amd64 libfreetype6 amd64 2.13.3+dfsg-1+deb13u1 [452 kB]
+#12 5.912 Get:18 http://deb.debian.org/debian trixie/main amd64 zlib1g-dev amd64 1:1.3.dfsg+really1.3.1-1+b1 [920 kB]
+#12 5.967 Get:19 http://deb.debian.org/debian trixie/main amd64 libpng-dev amd64 1.6.48-1+deb13u5 [367 kB]
+#12 6.039 Get:20 http://deb.debian.org/debian trixie/main amd64 libfreetype-dev amd64 2.13.3+dfsg-1+deb13u1 [623 kB]
+#12 6.097 Get:21 http://deb.debian.org/debian trixie/main amd64 libjpeg62-turbo amd64 1:2.1.5-4 [168 kB]
+#12 6.119 Get:22 http://deb.debian.org/debian trixie/main amd64 libjpeg62-turbo-dev amd64 1:2.1.5-4 [292 kB]
+#12 6.135 Get:23 http://deb.debian.org/debian trixie/main amd64 libjpeg-dev amd64 1:2.1.5-4 [72.2 kB]
+#12 6.142 Get:24 http://deb.debian.org/debian trixie/main amd64 libpng-tools amd64 1.6.48-1+deb13u5 [130 kB]
+#12 6.533 Get:25 http://deb.debian.org/debian trixie/main amd64 libxau6 amd64 1:1.0.11-1 [20.4 kB]
+#12 6.535 Get:26 http://deb.debian.org/debian trixie/main amd64 libxdmcp6 amd64 1:1.1.5-1 [27.8 kB]
+#12 6.555 Get:27 http://deb.debian.org/debian trixie/main amd64 libxcb1 amd64 1.17.0-2+b1 [144 kB]
+#12 7.042 Get:28 http://deb.debian.org/debian trixie/main amd64 libx11-data all 2:1.8.12-1 [343 kB]
+#12 15.40 Get:29 http://deb.debian.org/debian trixie/main amd64 libx11-6 amd64 2:1.8.12-1 [815 kB]
+#12 36.19 Get:30 http://deb.debian.org/debian trixie/main amd64 libxext6 amd64 2:1.3.4-1+b3 [50.4 kB]
+#12 36.54 Get:31 http://deb.debian.org/debian trixie/main amd64 libxmuu1 amd64 2:1.1.3-3+b4 [21.9 kB]
+#12 36.92 Get:32 http://deb.debian.org/debian trixie/main amd64 libzip5 amd64 1.11.3-2 [62.6 kB]
+#12 37.28 Get:33 http://deb.debian.org/debian trixie/main amd64 zipcmp amd64 1.11.3-2 [19.8 kB]
+#12 37.34 Get:34 http://deb.debian.org/debian trixie/main amd64 zipmerge amd64 1.11.3-2 [14.5 kB]
+#12 37.39 Get:35 http://deb.debian.org/debian trixie/main amd64 ziptool amd64 1.11.3-2 [22.6 kB]
+#12 37.47 Get:36 http://deb.debian.org/debian trixie/main amd64 libzip-dev amd64 1.11.3-2 [181 kB]
+#12 37.88 Get:37 http://deb.debian.org/debian-security trixie-security/main amd64 unzip amd64 6.0-29+deb13u1 [173 kB]
+#12 38.24 Get:38 http://deb.debian.org/debian trixie/main amd64 xauth amd64 1:1.1.2-1.1 [35.9 kB]
+#12 38.70 debconf: unable to initialize frontend: Dialog
+#12 38.70 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#12 38.70 debconf: falling back to frontend: Readline
+#12 38.72 debconf: unable to initialize frontend: Readline
+#12 38.72 debconf: (This frontend requires a controlling tty.)
+#12 38.72 debconf: falling back to frontend: Teletype
+#12 38.73 debconf: unable to initialize frontend: Teletype
+#12 38.73 debconf: (This frontend requires a controlling tty.)
+#12 38.73 debconf: falling back to frontend: Noninteractive
+#12 40.42 Fetched 19.2 MB in 34s (572 kB/s)
+#12 40.48 Selecting previously unselected package libexpat1:amd64.
+#12 40.48 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14651 files and directories currently installed.)
+#12 40.59 Preparing to unpack .../00-libexpat1_2.8.3-1~deb13u1_amd64.deb ...
+#12 40.61 Unpacking libexpat1:amd64 (2.8.3-1~deb13u1) ...
+#12 40.71 Selecting previously unselected package less.
+#12 40.71 Preparing to unpack .../01-less_668-1_amd64.deb ...
+#12 40.72 Unpacking less (668-1) ...
+#12 40.80 Selecting previously unselected package libedit2:amd64.
+#12 40.80 Preparing to unpack .../02-libedit2_3.1-20250104-1_amd64.deb ...
+#12 40.81 Unpacking libedit2:amd64 (3.1-20250104-1) ...
+#12 40.87 Selecting previously unselected package libcbor0.10:amd64.
+#12 40.87 Preparing to unpack .../03-libcbor0.10_0.10.2-2_amd64.deb ...
+#12 40.88 Unpacking libcbor0.10:amd64 (0.10.2-2) ...
+#12 40.95 Selecting previously unselected package libfido2-1:amd64.
+#12 40.95 Preparing to unpack .../04-libfido2-1_1.15.0-1+b1_amd64.deb ...
+#12 40.96 Unpacking libfido2-1:amd64 (1.15.0-1+b1) ...
+#12 41.02 Selecting previously unselected package openssh-client.
+#12 41.03 Preparing to unpack .../05-openssh-client_1%3a10.0p1-7+deb13u4_amd64.deb ...
+#12 41.04 Unpacking openssh-client (1:10.0p1-7+deb13u4) ...
+#12 41.13 Selecting previously unselected package bzip2-doc.
+#12 41.13 Preparing to unpack .../06-bzip2-doc_1.0.8-6_all.deb ...
+#12 41.14 Unpacking bzip2-doc (1.0.8-6) ...
+#12 41.21 Selecting previously unselected package libngtcp2-16:amd64.
+#12 41.21 Preparing to unpack .../07-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+#12 41.22 Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#12 41.29 Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+#12 41.29 Preparing to unpack .../08-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+#12 41.30 Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#12 41.37 Selecting previously unselected package libcurl3t64-gnutls:amd64.
+#12 41.37 Preparing to unpack .../09-libcurl3t64-gnutls_8.14.1-2+deb13u4_amd64.deb ...
+#12 41.38 Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u4) ...
+#12 41.51 Selecting previously unselected package liberror-perl.
+#12 41.51 Preparing to unpack .../10-liberror-perl_0.17030-1_all.deb ...
+#12 41.52 Unpacking liberror-perl (0.17030-1) ...
+#12 41.58 Selecting previously unselected package git-man.
+#12 41.58 Preparing to unpack .../11-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#12 41.59 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#12 41.70 Selecting previously unselected package git.
+#12 41.70 Preparing to unpack .../12-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+#12 41.71 Unpacking git (1:2.47.3-0+deb13u1) ...
+#12 42.01 Selecting previously unselected package libbrotli-dev:amd64.
+#12 42.01 Preparing to unpack .../13-libbrotli-dev_1.1.0-2+b7_amd64.deb ...
+#12 42.02 Unpacking libbrotli-dev:amd64 (1.1.0-2+b7) ...
+#12 42.09 Selecting previously unselected package libbz2-dev:amd64.
+#12 42.10 Preparing to unpack .../14-libbz2-dev_1.0.8-6_amd64.deb ...
+#12 42.11 Unpacking libbz2-dev:amd64 (1.0.8-6) ...
+#12 42.22 Selecting previously unselected package libpng16-16t64:amd64.
+#12 42.23 Preparing to unpack .../15-libpng16-16t64_1.6.48-1+deb13u5_amd64.deb ...
+#12 42.24 Unpacking libpng16-16t64:amd64 (1.6.48-1+deb13u5) ...
+#12 42.34 Selecting previously unselected package libfreetype6:amd64.
+#12 42.35 Preparing to unpack .../16-libfreetype6_2.13.3+dfsg-1+deb13u1_amd64.deb ...
+#12 42.36 Unpacking libfreetype6:amd64 (2.13.3+dfsg-1+deb13u1) ...
+#12 42.44 Selecting previously unselected package zlib1g-dev:amd64.
+#12 42.45 Preparing to unpack .../17-zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1+b1_amd64.deb ...
+#12 42.45 Unpacking zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1+b1) ...
+#12 42.53 Selecting previously unselected package libpng-dev:amd64.
+#12 42.54 Preparing to unpack .../18-libpng-dev_1.6.48-1+deb13u5_amd64.deb ...
+#12 42.54 Unpacking libpng-dev:amd64 (1.6.48-1+deb13u5) ...
+#12 42.61 Selecting previously unselected package libfreetype-dev:amd64.
+#12 42.62 Preparing to unpack .../19-libfreetype-dev_2.13.3+dfsg-1+deb13u1_amd64.deb ...
+#12 42.62 Unpacking libfreetype-dev:amd64 (2.13.3+dfsg-1+deb13u1) ...
+#12 42.72 Selecting previously unselected package libjpeg62-turbo:amd64.
+#12 42.72 Preparing to unpack .../20-libjpeg62-turbo_1%3a2.1.5-4_amd64.deb ...
+#12 42.73 Unpacking libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+#12 42.80 Selecting previously unselected package libjpeg62-turbo-dev:amd64.
+#12 42.81 Preparing to unpack .../21-libjpeg62-turbo-dev_1%3a2.1.5-4_amd64.deb ...
+#12 42.81 Unpacking libjpeg62-turbo-dev:amd64 (1:2.1.5-4) ...
+#12 42.89 Selecting previously unselected package libjpeg-dev:amd64.
+#12 42.89 Preparing to unpack .../22-libjpeg-dev_1%3a2.1.5-4_amd64.deb ...
+#12 42.90 Unpacking libjpeg-dev:amd64 (1:2.1.5-4) ...
+#12 42.95 Selecting previously unselected package libpng-tools.
+#12 42.96 Preparing to unpack .../23-libpng-tools_1.6.48-1+deb13u5_amd64.deb ...
+#12 42.96 Unpacking libpng-tools (1.6.48-1+deb13u5) ...
+#12 43.02 Selecting previously unselected package libxau6:amd64.
+#12 43.02 Preparing to unpack .../24-libxau6_1%3a1.0.11-1_amd64.deb ...
+#12 43.03 Unpacking libxau6:amd64 (1:1.0.11-1) ...
+#12 43.09 Selecting previously unselected package libxdmcp6:amd64.
+#12 43.09 Preparing to unpack .../25-libxdmcp6_1%3a1.1.5-1_amd64.deb ...
+#12 43.10 Unpacking libxdmcp6:amd64 (1:1.1.5-1) ...
+#12 43.17 Selecting previously unselected package libxcb1:amd64.
+#12 43.17 Preparing to unpack .../26-libxcb1_1.17.0-2+b1_amd64.deb ...
+#12 43.18 Unpacking libxcb1:amd64 (1.17.0-2+b1) ...
+#12 43.25 Selecting previously unselected package libx11-data.
+#12 43.25 Preparing to unpack .../27-libx11-data_2%3a1.8.12-1_all.deb ...
+#12 43.26 Unpacking libx11-data (2:1.8.12-1) ...
+#12 43.37 Selecting previously unselected package libx11-6:amd64.
+#12 43.38 Preparing to unpack .../28-libx11-6_2%3a1.8.12-1_amd64.deb ...
+#12 43.39 Unpacking libx11-6:amd64 (2:1.8.12-1) ...
+#12 43.49 Selecting previously unselected package libxext6:amd64.
+#12 43.49 Preparing to unpack .../29-libxext6_2%3a1.3.4-1+b3_amd64.deb ...
+#12 43.50 Unpacking libxext6:amd64 (2:1.3.4-1+b3) ...
+#12 43.56 Selecting previously unselected package libxmuu1:amd64.
+#12 43.56 Preparing to unpack .../30-libxmuu1_2%3a1.1.3-3+b4_amd64.deb ...
+#12 43.57 Unpacking libxmuu1:amd64 (2:1.1.3-3+b4) ...
+#12 43.62 Selecting previously unselected package libzip5:amd64.
+#12 43.62 Preparing to unpack .../31-libzip5_1.11.3-2_amd64.deb ...
+#12 43.63 Unpacking libzip5:amd64 (1.11.3-2) ...
+#12 43.71 Selecting previously unselected package zipcmp.
+#12 43.72 Preparing to unpack .../32-zipcmp_1.11.3-2_amd64.deb ...
+#12 43.73 Unpacking zipcmp (1.11.3-2) ...
+#12 43.79 Selecting previously unselected package zipmerge.
+#12 43.80 Preparing to unpack .../33-zipmerge_1.11.3-2_amd64.deb ...
+#12 43.81 Unpacking zipmerge (1.11.3-2) ...
+#12 43.87 Selecting previously unselected package ziptool.
+#12 43.88 Preparing to unpack .../34-ziptool_1.11.3-2_amd64.deb ...
+#12 43.90 Unpacking ziptool (1.11.3-2) ...
+#12 43.98 Selecting previously unselected package libzip-dev:amd64.
+#12 43.99 Preparing to unpack .../35-libzip-dev_1.11.3-2_amd64.deb ...
+#12 44.00 Unpacking libzip-dev:amd64 (1.11.3-2) ...
+#12 44.06 Selecting previously unselected package unzip.
+#12 44.07 Preparing to unpack .../36-unzip_6.0-29+deb13u1_amd64.deb ...
+#12 44.07 Unpacking unzip (6.0-29+deb13u1) ...
+#12 44.12 Selecting previously unselected package xauth.
+#12 44.12 Preparing to unpack .../37-xauth_1%3a1.1.2-1.1_amd64.deb ...
+#12 44.13 Unpacking xauth (1:1.1.2-1.1) ...
+#12 44.24 Setting up libexpat1:amd64 (2.8.3-1~deb13u1) ...
+#12 44.29 Setting up bzip2-doc (1.0.8-6) ...
+#12 44.33 Setting up libxau6:amd64 (1:1.0.11-1) ...
+#12 44.38 Setting up libxdmcp6:amd64 (1:1.1.5-1) ...
+#12 44.42 Setting up libxcb1:amd64 (1.17.0-2+b1) ...
+#12 44.46 Setting up libzip5:amd64 (1.11.3-2) ...
+#12 44.50 Setting up libcbor0.10:amd64 (0.10.2-2) ...
+#12 44.54 Setting up unzip (6.0-29+deb13u1) ...
+#12 44.57 Setting up libedit2:amd64 (3.1-20250104-1) ...
+#12 44.64 Setting up less (668-1) ...
+#12 44.70 Setting up zipmerge (1.11.3-2) ...
+#12 44.72 Setting up liberror-perl (0.17030-1) ...
+#12 44.75 Setting up libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+#12 44.77 Setting up libx11-data (2:1.8.12-1) ...
+#12 44.79 Setting up libjpeg62-turbo-dev:amd64 (1:2.1.5-4) ...
+#12 44.81 Setting up libpng16-16t64:amd64 (1.6.48-1+deb13u5) ...
+#12 44.85 Setting up zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1+b1) ...
+#12 44.89 Setting up zipcmp (1.11.3-2) ...
+#12 44.93 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#12 44.96 Setting up libx11-6:amd64 (2:1.8.12-1) ...
+#12 45.00 Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#12 45.04 Setting up libfido2-1:amd64 (1.15.0-1+b1) ...
+#12 45.08 Setting up ziptool (1.11.3-2) ...
+#12 45.12 Setting up libxmuu1:amd64 (2:1.1.3-3+b4) ...
+#12 45.16 Setting up libbrotli-dev:amd64 (1.1.0-2+b7) ...
+#12 45.20 Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#12 45.24 Setting up libbz2-dev:amd64 (1.0.8-6) ...
+#12 45.28 Setting up libzip-dev:amd64 (1.11.3-2) ...
+#12 45.31 Setting up libpng-tools (1.6.48-1+deb13u5) ...
+#12 45.35 Setting up openssh-client (1:10.0p1-7+deb13u4) ...
+#12 45.78 Setting up libpng-dev:amd64 (1.6.48-1+deb13u5) ...
+#12 45.80 Setting up libjpeg-dev:amd64 (1:2.1.5-4) ...
+#12 45.82 Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u4) ...
+#12 45.85 Setting up libxext6:amd64 (2:1.3.4-1+b3) ...
+#12 45.89 Setting up libfreetype6:amd64 (2.13.3+dfsg-1+deb13u1) ...
+#12 45.93 Setting up git (1:2.47.3-0+deb13u1) ...
+#12 46.00 Setting up xauth (1:1.1.2-1.1) ...
+#12 46.04 Setting up libfreetype-dev:amd64 (2.13.3+dfsg-1+deb13u1) ...
+#12 46.09 Processing triggers for libc-bin (2.41-12+deb13u3) ...
+#12 47.54 Configuring for:
+#12 47.54 PHP Api Version:         20230831
+#12 47.54 Zend Module Api No:      20230831
+#12 47.54 Zend Extension Api No:   420230831
+#12 48.31 checking for grep that handles long lines and -e... /usr/bin/grep
+#12 48.31 checking for egrep... /usr/bin/grep -E
+#12 48.31 checking for a sed that does not truncate output... /usr/bin/sed
+#12 48.34 checking for pkg-config... /usr/bin/pkg-config
+#12 48.34 checking pkg-config is at least version 0.9.0... yes
+#12 48.35 checking for cc... cc
+#12 48.37 checking whether the C compiler works... yes
+#12 48.41 checking for C compiler default output file name... a.out
+#12 48.41 checking for suffix of executables... 
+#12 48.45 checking whether we are cross compiling... no
+#12 48.48 checking for suffix of object files... o
+#12 48.50 checking whether the compiler supports GNU C... yes
+#12 48.52 checking whether cc accepts -g... yes
+#12 48.54 checking for cc option to enable C11 features... none needed
+#12 48.59 checking how to run the C preprocessor... cc -E
+#12 48.63 checking for egrep -e... (cached) /usr/bin/grep -E
+#12 48.63 checking for icc... no
+#12 48.64 checking for suncc... no
+#12 48.65 checking for system library directory... lib
+#12 48.65 checking if compiler supports -Wl,-rpath,... yes
+#12 48.69 checking build system type... x86_64-pc-linux-gnu
+#12 48.69 checking host system type... x86_64-pc-linux-gnu
+#12 48.69 checking target system type... x86_64-pc-linux-gnu
+#12 48.73 checking for PHP prefix... /usr/local
+#12 48.73 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#12 48.73 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20230831
+#12 48.73 checking for PHP installed headers prefix... /usr/local/include/php
+#12 48.73 checking if debug is enabled... no
+#12 48.74 checking if zts is enabled... no
+#12 48.76 checking for gawk... no
+#12 48.76 checking for nawk... nawk
+#12 48.76 checking if nawk is broken... no
+#12 48.76 checking for GD support... yes, shared
+#12 48.76 checking for external libgd... no
+#12 48.76 checking for libavif... no
+#12 48.76 checking for libwebp... no
+#12 48.76 checking for libjpeg... yes
+#12 48.76 checking for libXpm... no
+#12 48.76 checking for FreeType 2... yes
+#12 48.76 checking whether to enable JIS-mapped Japanese font support in GD... no
+#12 48.77 checking for fabsf... no
+#12 48.80 checking for floorf... no
+#12 48.85 checking for zlib... yes
+#12 48.86 checking for libpng... yes
+#12 48.87 checking for libjpeg... yes
+#12 48.88 checking for freetype2... yes
+#12 48.98 checking for a sed that does not truncate output... /usr/bin/sed
+#12 48.98 checking for ld used by cc... /usr/bin/ld
+#12 48.99 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#12 48.99 checking for /usr/bin/ld option to reload object files... -r
+#12 48.99 checking for BSD-compatible nm... /usr/bin/nm -B
+#12 48.99 checking whether ln -s works... yes
+#12 48.99 checking how to recognize dependent libraries... pass_all
+#12 49.01 checking for stdio.h... yes
+#12 49.03 checking for stdlib.h... yes
+#12 49.05 checking for string.h... yes
+#12 49.07 checking for inttypes.h... yes
+#12 49.09 checking for stdint.h... yes
+#12 49.11 checking for strings.h... yes
+#12 49.13 checking for sys/stat.h... yes
+#12 49.16 checking for sys/types.h... yes
+#12 49.18 checking for unistd.h... yes
+#12 49.20 checking for dlfcn.h... yes
+#12 49.23 checking the maximum length of command line arguments... 1572864
+#12 49.23 checking command to parse /usr/bin/nm -B output from cc object... ok
+#12 49.29 checking for objdir... .libs
+#12 49.29 checking for ar... ar
+#12 49.30 checking for ranlib... ranlib
+#12 49.30 checking for strip... strip
+#12 49.34 checking if cc supports -fno-rtti -fno-exceptions... no
+#12 49.36 checking for cc option to produce PIC... -fPIC
+#12 49.36 checking if cc PIC flag -fPIC works... yes
+#12 49.38 checking if cc static flag -static works... yes
+#12 49.43 checking if cc supports -c -o file.o... yes
+#12 49.46 checking whether the cc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+#12 49.47 checking whether -lc should be explicitly linked in... no
+#12 49.49 checking dynamic linker characteristics... GNU/Linux ld.so
+#12 49.51 checking how to hardcode library paths into programs... immediate
+#12 49.51 checking whether stripping libraries is possible... yes
+#12 49.51 checking if libtool supports shared libraries... yes
+#12 49.51 checking whether to build shared libraries... yes
+#12 49.51 checking whether to build static libraries... no
+#12 49.66 
+#12 49.66 creating libtool
+#12 49.68 appending configuration tag "CXX" to libtool
+#12 49.75 configure: patching config.h.in
+#12 49.75 configure: creating ./config.status
+#12 49.80 config.status: creating config.h
+#12 49.86 Configuring for:
+#12 49.86 PHP Api Version:         20230831
+#12 49.86 Zend Module Api No:      20230831
+#12 49.86 Zend Extension Api No:   420230831
+#12 50.53 checking for grep that handles long lines and -e... /usr/bin/grep
+#12 50.53 checking for egrep... /usr/bin/grep -E
+#12 50.53 checking for a sed that does not truncate output... /usr/bin/sed
+#12 50.56 checking for pkg-config... /usr/bin/pkg-config
+#12 50.56 checking pkg-config is at least version 0.9.0... yes
+#12 50.56 checking for cc... cc
+#12 50.59 checking whether the C compiler works... yes
+#12 50.62 checking for C compiler default output file name... a.out
+#12 50.62 checking for suffix of executables... 
+#12 50.66 checking whether we are cross compiling... no
+#12 50.70 checking for suffix of object files... o
+#12 50.72 checking whether the compiler supports GNU C... yes
+#12 50.74 checking whether cc accepts -g... yes
+#12 50.75 checking for cc option to enable C11 features... none needed
+#12 50.80 checking how to run the C preprocessor... cc -E
+#12 50.84 checking for egrep -e... (cached) /usr/bin/grep -E
+#12 50.84 checking for icc... no
+#12 50.85 checking for suncc... no
+#12 50.86 checking for system library directory... lib
+#12 50.86 checking if compiler supports -Wl,-rpath,... yes
+#12 50.90 checking build system type... x86_64-pc-linux-gnu
+#12 50.90 checking host system type... x86_64-pc-linux-gnu
+#12 50.90 checking target system type... x86_64-pc-linux-gnu
+#12 50.94 checking for PHP prefix... /usr/local
+#12 50.94 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#12 50.94 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20230831
+#12 50.94 checking for PHP installed headers prefix... /usr/local/include/php
+#12 50.94 checking if debug is enabled... no
+#12 50.95 checking if zts is enabled... no
+#12 50.96 checking for gawk... no
+#12 50.97 checking for nawk... nawk
+#12 50.97 checking if nawk is broken... no
+#12 50.97 checking for MySQL support for PDO... yes, shared
+#12 50.97 checking for the location of libz... no
+#12 50.97 checking for MySQL UNIX socket location... 
+#12 50.97 checking for PDO includes... /usr/local/include/php/ext
+#12 50.98 checking for a sed that does not truncate output... /usr/bin/sed
+#12 50.98 checking for ld used by cc... /usr/bin/ld
+#12 50.98 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#12 50.99 checking for /usr/bin/ld option to reload object files... -r
+#12 50.99 checking for BSD-compatible nm... /usr/bin/nm -B
+#12 50.99 checking whether ln -s works... yes
+#12 50.99 checking how to recognize dependent libraries... pass_all
+#12 51.00 checking for stdio.h... yes
+#12 51.02 checking for stdlib.h... yes
+#12 51.04 checking for string.h... yes
+#12 51.06 checking for inttypes.h... yes
+#12 51.08 checking for stdint.h... yes
+#12 51.10 checking for strings.h... yes
+#12 51.12 checking for sys/stat.h... yes
+#12 51.15 checking for sys/types.h... yes
+#12 51.17 checking for unistd.h... yes
+#12 51.19 checking for dlfcn.h... yes
+#12 51.21 checking the maximum length of command line arguments... 1572864
+#12 51.22 checking command to parse /usr/bin/nm -B output from cc object... ok
+#12 51.28 checking for objdir... .libs
+#12 51.28 checking for ar... ar
+#12 51.28 checking for ranlib... ranlib
+#12 51.29 checking for strip... strip
+#12 51.33 checking if cc supports -fno-rtti -fno-exceptions... no
+#12 51.35 checking for cc option to produce PIC... -fPIC
+#12 51.35 checking if cc PIC flag -fPIC works... yes
+#12 51.37 checking if cc static flag -static works... yes
+#12 51.42 checking if cc supports -c -o file.o... yes
+#12 51.45 checking whether the cc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+#12 51.46 checking whether -lc should be explicitly linked in... no
+#12 51.49 checking dynamic linker characteristics... GNU/Linux ld.so
+#12 51.50 checking how to hardcode library paths into programs... immediate
+#12 51.50 checking whether stripping libraries is possible... yes
+#12 51.50 checking if libtool supports shared libraries... yes
+#12 51.50 checking whether to build shared libraries... yes
+#12 51.50 checking whether to build static libraries... no
+#12 51.65 
+#12 51.65 creating libtool
+#12 51.67 appending configuration tag "CXX" to libtool
+#12 51.73 configure: patching config.h.in
+#12 51.73 configure: creating ./config.status
+#12 51.78 config.status: creating config.h
+#12 51.82 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/local/include/php/ext -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -o pdo_mysql.lo  -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo
+#12 51.92 mkdir .libs
+#12 51.92  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/local/include/php/ext -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo  -fPIC -DPIC -o .libs/pdo_mysql.o
+#12 52.06 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/local/include/php/ext -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -o mysql_driver.lo  -MMD -MF mysql_driver.dep -MT mysql_driver.lo
+#12 52.15  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/local/include/php/ext -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -MMD -MF mysql_driver.dep -MT mysql_driver.lo  -fPIC -DPIC -o .libs/mysql_driver.o
+#12 52.54 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -I/usr/local/include/php/ext -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -o mysql_statement.lo  -MMD -MF mysql_statement.dep -MT mysql_statement.lo
+#12 52.64  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -I/usr/local/include/php/ext -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -MMD -MF mysql_statement.dep -MT mysql_statement.lo  -fPIC -DPIC -o .libs/mysql_statement.o
+#12 52.86 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=link cc -shared -I/usr/src/php/ext/pdo_mysql/include -I/usr/src/php/ext/pdo_mysql/main -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pdo_mysql.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pdo_mysql/modules  pdo_mysql.lo mysql_driver.lo mysql_statement.lo 
+#12 52.96 cc -shared  .libs/pdo_mysql.o .libs/mysql_driver.o .libs/mysql_statement.o   -Wl,-O1 -Wl,-soname -Wl,pdo_mysql.so -o .libs/pdo_mysql.so
+#12 52.97 creating pdo_mysql.la
+#12 52.98 (cd .libs && rm -f pdo_mysql.la && ln -s ../pdo_mysql.la pdo_mysql.la)
+#12 52.98 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=install cp ./pdo_mysql.la /usr/src/php/ext/pdo_mysql/modules
+#12 53.01 cp ./.libs/pdo_mysql.so /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.so
+#12 53.01 cp ./.libs/pdo_mysql.lai /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.la
+#12 53.03 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pdo_mysql/modules
+#12 53.03 ----------------------------------------------------------------------
+#12 53.03 Libraries have been installed in:
+#12 53.03    /usr/src/php/ext/pdo_mysql/modules
+#12 53.03 
+#12 53.03 If you ever happen to want to link against installed libraries
+#12 53.03 in a given directory, LIBDIR, you must either use libtool, and
+#12 53.03 specify the full pathname of the library, or use the `-LLIBDIR'
+#12 53.03 flag during linking and do at least one of the following:
+#12 53.03    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#12 53.03      during execution
+#12 53.03    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#12 53.03      during linking
+#12 53.03    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#12 53.03    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#12 53.03 
+#12 53.03 See any operating system documentation about shared libraries for
+#12 53.03 more information, such as the ld(1) and ld.so(8) manual pages.
+#12 53.04 ----------------------------------------------------------------------
+#12 53.04 
+#12 53.04 Build complete.
+#12 53.04 Don't forget to run 'make test'.
+#12 53.04 
+#12 53.07 + strip --strip-all modules/pdo_mysql.so
+#12 53.09 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20230831/
+#12 53.26 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#12 53.26 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#12 53.26 find . -name \*.la -o -name \*.a | xargs rm -f
+#12 53.27 find . -name \*.so | xargs rm -f
+#12 53.27 find . -name .libs -a -type d|xargs rm -rf
+#12 53.28 rm -f libphp.la      modules/* libs/*
+#12 53.28 rm -f ext/opcache/jit/zend_jit_x86.c
+#12 53.28 rm -f ext/opcache/jit/zend_jit_arm64.c
+#12 53.28 rm -f ext/opcache/minilua
+#12 53.31 Configuring for:
+#12 53.31 PHP Api Version:         20230831
+#12 53.31 Zend Module Api No:      20230831
+#12 53.31 Zend Extension Api No:   420230831
+#12 53.98 checking for grep that handles long lines and -e... /usr/bin/grep
+#12 53.98 checking for egrep... /usr/bin/grep -E
+#12 53.98 checking for a sed that does not truncate output... /usr/bin/sed
+#12 54.01 checking for pkg-config... /usr/bin/pkg-config
+#12 54.01 checking pkg-config is at least version 0.9.0... yes
+#12 54.01 checking for cc... cc
+#12 54.03 checking whether the C compiler works... yes
+#12 54.07 checking for C compiler default output file name... a.out
+#12 54.07 checking for suffix of executables... 
+#12 54.11 checking whether we are cross compiling... no
+#12 54.16 checking for suffix of object files... o
+#12 54.20 checking whether the compiler supports GNU C... yes
+#12 54.25 checking whether cc accepts -g... yes
+#12 54.32 checking for cc option to enable C11 features... none needed
+#12 54.43 checking how to run the C preprocessor... cc -E
+#12 54.54 checking for egrep -e... (cached) /usr/bin/grep -E
+#12 54.54 checking for icc... no
+#12 54.57 checking for suncc... no
+#12 54.59 checking for system library directory... lib
+#12 54.59 checking if compiler supports -Wl,-rpath,... yes
+#12 54.64 checking build system type... x86_64-pc-linux-gnu
+#12 54.65 checking host system type... x86_64-pc-linux-gnu
+#12 54.65 checking target system type... x86_64-pc-linux-gnu
+#12 54.69 checking for PHP prefix... /usr/local
+#12 54.69 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#12 54.69 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20230831
+#12 54.69 checking for PHP installed headers prefix... /usr/local/include/php
+#12 54.69 checking if debug is enabled... no
+#12 54.71 checking if zts is enabled... no
+#12 54.72 checking for gawk... no
+#12 54.72 checking for nawk... nawk
+#12 54.72 checking if nawk is broken... no
+#12 54.73 checking whether to enable multibyte string support... yes, shared
+#12 54.73 checking whether to enable multibyte regex support (requires oniguruma)... yes
+#12 54.73 checking for oniguruma... no
+#12 54.73 configure: error: Package requirements (oniguruma) were not met:
+#12 54.73 
+#12 54.73 Package 'oniguruma', required by 'virtual:world', not found
+#12 54.73 
+#12 54.73 Consider adjusting the PKG_CONFIG_PATH environment variable if you
+#12 54.73 installed software in a non-standard prefix.
+#12 54.73 
+#12 54.73 Alternatively, you may set the environment variables ONIG_CFLAGS
+#12 54.73 and ONIG_LIBS to avoid the need to call pkg-config.
+#12 54.73 See the pkg-config man page for more details.
+#12 ERROR: process "/bin/sh -c apt-get update && apt-get install -y     git     unzip     curl     libpng-dev     libjpeg-dev     libfreetype6-dev     libzip-dev     && docker-php-ext-configure gd --with-freetype --with-jpeg     && docker-php-ext-install         pdo_mysql         mbstring         exif         pcntl         bcmath         gd         zip     && apt-get clean     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 1
+------
+ > [stage-0 3/9] RUN apt-get update && apt-get install -y     git     unzip     curl     libpng-dev     libjpeg-dev     libfreetype6-dev     libzip-dev     && docker-php-ext-configure gd --with-freetype --with-jpeg     && docker-php-ext-install         pdo_mysql         mbstring         exif         pcntl         bcmath         gd         zip     && apt-get clean     && rm -rf /var/lib/apt/lists/*:
+54.73 configure: error: Package requirements (oniguruma) were not met:
+54.73 
+54.73 Package 'oniguruma', required by 'virtual:world', not found
+54.73 
+54.73 Consider adjusting the PKG_CONFIG_PATH environment variable if you
+54.73 installed software in a non-standard prefix.
+54.73 
+54.73 Alternatively, you may set the environment variables ONIG_CFLAGS
+54.73 and ONIG_LIBS to avoid the need to call pkg-config.
+54.73 See the pkg-config man page for more details.
+------
+Dockerfile:5
+
+--------------------
+
+   4 |     
+
+   5 | >>> RUN apt-get update && apt-get install -y \
+
+   6 | >>>     git \
+
+   7 | >>>     unzip \
+
+   8 | >>>     curl \
+
+   9 | >>>     libpng-dev \
+
+  10 | >>>     libjpeg-dev \
+
+  11 | >>>     libfreetype6-dev \
+
+  12 | >>>     libzip-dev \
+
+  13 | >>>     && docker-php-ext-configure gd --with-freetype --with-jpeg \
+
+  14 | >>>     && docker-php-ext-install \
+
+  15 | >>>         pdo_mysql \
+
+  16 | >>>         mbstring \
+
+  17 | >>>         exif \
+
+  18 | >>>         pcntl \
+
+  19 | >>>         bcmath \
+
+  20 | >>>         gd \
+
+  21 | >>>         zip \
+
+  22 | >>>     && apt-get clean \
+
+  23 | >>>     && rm -rf /var/lib/apt/lists/*
+
+  24 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c apt-get update && apt-get install -y     git     unzip     curl     libpng-dev     libjpeg-dev     libfreetype6-dev     libzip-dev     && docker-php-ext-configure gd --with-freetype --with-jpeg     && docker-php-ext-install         pdo_mysql         mbstring         exif         pcntl         bcmath         gd         zip     && apt-get clean     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 1
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/ivnax3mca42g6xvva49httcjx
+

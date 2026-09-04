@@ -1,0 +1,79 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: enaa-leave-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      APP_KEY: "base64:BDH355NwseJFvGg/DWZyXW+ihiIvux9jdk9vS+6xXKE="
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: enaa_leave
+      DB_USERNAME: root
+      DB_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - enaa-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: enaa-leave-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - enaa-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: enaa-leave-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: enaa_leave
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - enaa_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - enaa-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: enaa-leave-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - enaa-network
+
+networks:
+  enaa-network:
+    driver: bridge
+
+volumes:
+  enaa_mysql_data:
