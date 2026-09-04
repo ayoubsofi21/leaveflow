@@ -45,28 +45,44 @@ function NewRequestPage() {
   })
 
   useEffect(() => {
-  const loadData = async () => {
-    try {
-      const [typesResponse, balanceResponse] = await Promise.all([
-        leaveService.getLeaveTypes(),
-        leaveService.getBalances(),
-      ])
+    let active = true
 
-      const types = typesResponse.data?.data || typesResponse.data || []
-      const balanceData = balanceResponse.data?.data || balanceResponse.data || []
+    async function loadData() {
+      try {
+        const response = await leaveService.getLeaveTypes()
+        const types = response.data?.data || response.data || []
 
-      setLeaveTypes(Array.isArray(types) ? types : [])
-      setBalances(Array.isArray(balanceData) ? balanceData : [])
-    } catch (error) {
-      console.error(error)
-      setError(
-        'Impossible de charger les types de congés.'
-      )
+        if (active) {
+          setLeaveTypes(Array.isArray(types) ? types : [])
+        }
+      } catch (error) {
+        console.error('Leave types loading error:', error)
+        if (active) {
+          setError(
+            error.response?.data?.message ||
+              'Impossible de charger les types de congés.'
+          )
+        }
+      }
+
+      try {
+        const response = await leaveService.getBalances()
+        const balanceData = response.data?.data || response.data || []
+
+        if (active) {
+          setBalances(Array.isArray(balanceData) ? balanceData : [])
+        }
+      } catch (error) {
+        console.error('Leave balances loading error:', error)
+      }
     }
-  }
 
-  loadData()
-}, [])
+    loadData()
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   function updateField(field, value) {
     setForm((current) => ({

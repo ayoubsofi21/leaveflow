@@ -69,6 +69,26 @@ export const leaveService = {
     return api.get('/calendar/all')
   },
 
+  getAdminUsers() {
+    return api.get('/admin/users')
+  },
+
+  getAdminRoles() {
+    return api.get('/admin/roles')
+  },
+
+  updateAdminUser(id, data) {
+    return api.put(`/admin/users/${id}`, data)
+  },
+
+  getHrBalances() {
+    return api.get('/hr/leave-balances')
+  },
+
+  updateHrBalance(id, data) {
+    return api.put(`/hr/leave-balances/${id}`, data)
+  },
+
   getNotifications() {
     return api.get('/notifications')
   },

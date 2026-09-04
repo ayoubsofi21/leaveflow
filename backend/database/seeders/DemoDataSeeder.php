@@ -97,7 +97,10 @@ class DemoDataSeeder extends Seeder
                 'reason' => 'Repos médical',
                 'duration' => 2,
                 'status' => 'pending_hr',
+                'manager_comment' => null,
+                'hr_comment' => null,
                 'manager_approved_at' => Carbon::create($year, 2, 10)->setTime(9, 0),
+                'hr_approved_at' => null,
             ]
         );
 

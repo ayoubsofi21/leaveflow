@@ -27,11 +27,18 @@ function ProtectedRoute({ roles = [] }) {
     const hasRole = roles.some((role) => userRoles.includes(role))
 
     if (!hasRole) {
-      return <Navigate to="/dashboard" replace />
+      return <Navigate to={getHomePath(userRoles)} replace />
     }
   }
 
   return <Outlet />
+}
+
+function getHomePath(roles) {
+  if (roles.includes('admin')) return '/admin'
+  if (roles.includes('hr')) return '/hr'
+  if (roles.includes('manager')) return '/manager'
+  return '/dashboard'
 }
 
 export default ProtectedRoute

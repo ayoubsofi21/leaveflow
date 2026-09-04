@@ -63,7 +63,7 @@ function Sidebar() {
       },
       {
         label: 'Validations',
-        path: '/manager/approvals',
+        path: '/manager',
         icon: ClipboardCheck,
       },
       {
@@ -83,7 +83,7 @@ function Sidebar() {
       },
       {
         label: 'Validations',
-        path: '/hr/approvals',
+        path: '/hr',
         icon: ClipboardCheck,
       },
       {
@@ -95,6 +95,11 @@ function Sidebar() {
         label: 'Rapports',
         path: '/hr/reports',
         icon: FileText,
+      },
+      {
+        label: 'Quotas',
+        path: '/hr/quotas',
+        icon: Users,
       }
     )
   }

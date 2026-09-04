@@ -8,6 +8,16 @@ use Illuminate\Http\Request;
 
 class LeaveBalanceController extends Controller
 {
+    public function all(): JsonResponse
+    {
+        return response()->json([
+            'data' => \App\Models\LeaveBalance::with(['user.department', 'leaveType'])
+                ->where('year', now()->year)
+                ->orderBy('user_id')
+                ->get(),
+        ]);
+    }
+
     public function index(Request $request): JsonResponse
     {
         $balances = $request->user()
@@ -31,6 +41,36 @@ class LeaveBalanceController extends Controller
                     'remaining_days' => (float) $balance->remaining_days,
                 ];
             }),
+        ]);
+    }
+
+    public function update(Request $request, \App\Models\LeaveBalance $balance): JsonResponse
+    {
+        $data = $request->validate([
+            'total_days' => ['required', 'numeric', 'min:0'],
+            'remaining_days' => ['nullable', 'numeric', 'min:0'],
+        ]);
+
+        $usedDays = (float) $balance->used_days;
+        $totalDays = (float) $data['total_days'];
+        $remainingDays = array_key_exists('remaining_days', $data)
+            ? (float) $data['remaining_days']
+            : max($totalDays - $usedDays, 0);
+
+        if ($remainingDays + $usedDays > $totalDays) {
+            return response()->json([
+                'message' => 'Le solde restant ne peut pas dépasser le quota disponible.',
+            ], 422);
+        }
+
+        $balance->update([
+            'total_days' => $totalDays,
+            'remaining_days' => $remainingDays,
+        ]);
+
+        return response()->json([
+            'message' => 'Quota mis à jour avec succès.',
+            'data' => $balance->fresh('leaveType', 'user'),
         ]);
     }
 }

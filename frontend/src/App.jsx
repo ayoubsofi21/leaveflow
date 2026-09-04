@@ -18,6 +18,8 @@ import ApprovalsPage from './pages/manager/ApprovalsPage'
 import HRDashboardPage from './pages/hr/HRDashboardPage'
 import CalendarPage from './pages/hr/CalendarPage'
 import ReportsPage from './pages/hr/ReportsPage'
+import AdminPage from './pages/admin/AdminPage'
+import QuotasPage from './pages/hr/QuotasPage'
 function App() {
   return (
     <BrowserRouter>
@@ -28,7 +30,7 @@ function App() {
             element={<LoginPage />}
           />
 
-          <Route element={<ProtectedRoute />}>
+          <Route element={<ProtectedRoute roles={['employee', 'trainer']} />}>
             <Route
               path="/dashboard"
               element={
@@ -48,7 +50,7 @@ function App() {
             path="*"
             element={<Navigate to="/dashboard" replace />}
           />
-            <Route element={<ProtectedRoute />}>
+            <Route element={<ProtectedRoute roles={['employee', 'trainer']} />}>
               <Route
                 path="/requests/new"
                 element={
@@ -113,7 +115,25 @@ function App() {
                       </AppLayout>
                     }
                   />
+                  <Route
+                    path="/hr/quotas"
+                    element={
+                      <AppLayout>
+                        <QuotasPage />
+                      </AppLayout>
+                    }
+                  />
                 </Route>
+              <Route element={<ProtectedRoute roles={['admin']} />}>
+                <Route
+                  path="/admin"
+                  element={
+                    <AppLayout>
+                      <AdminPage />
+                    </AppLayout>
+                  }
+                />
+              </Route>
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -23,6 +23,13 @@ class UserSeeder extends Seeder
                 'department_id' => $administration?->id,
             ],
             [
+                'first_name' => 'Admin',
+                'last_name' => 'ENAA',
+                'email' => 'admin@enaa.ma',
+                'role' => 'admin',
+                'department_id' => $administration?->id,
+            ],
+            [
                 'first_name' => 'Manager',
                 'last_name' => 'ENAA',
                 'email' => 'manager@enaa.ma',

@@ -78,6 +78,24 @@ class LeaveRequestController extends Controller
         $user = $request->user();
         $leaveType = LeaveType::findOrFail($data['leave_type_id']);
 
+        if (!empty($data['replacement_plan']) && !$user->hasRole('trainer')) {
+            return response()->json([
+                'message' => 'Seuls les formateurs peuvent définir un plan de continuité.',
+                'errors' => [
+                    'replacement_plan' => ['Cette fonctionnalité est réservée aux formateurs.'],
+                ],
+            ], 422);
+        }
+
+        if ($user->hasRole('trainer') && empty($data['replacement_plan'])) {
+            return response()->json([
+                'message' => 'Un plan de continuité est obligatoire pour un formateur.',
+                'errors' => [
+                    'replacement_plan' => ['Choisissez un remplacement ou un report de cours.'],
+                ],
+            ], 422);
+        }
+
         if ($leaveType->requires_document && !$request->hasFile('attachment')) {
             return response()->json([
                 'message' => 'Un justificatif est obligatoire pour ce type de congé.',

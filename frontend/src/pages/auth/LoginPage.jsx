@@ -14,7 +14,7 @@ import {
 import useAuth from '../../hooks/useAuth'
 
 export default function LoginPage() {
-  const { login, isAuthenticated } = useAuth()
+  const { login, user, isAuthenticated } = useAuth()
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
@@ -25,7 +25,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />
+    return <Navigate to={getHomePath(user)} replace />
   }
 
   async function handleSubmit(event) {
@@ -43,7 +43,9 @@ export default function LoginPage() {
 
       const user = await login(email, password)
 
-      if (user.roles?.includes('hr')) {
+      if (user.roles?.includes('admin')) {
+        navigate('/admin')
+      } else if (user.roles?.includes('hr')) {
         navigate('/hr')
       } else if (user.roles?.includes('manager')) {
         navigate('/manager')
@@ -322,4 +324,16 @@ export default function LoginPage() {
       </div>
     </div>
   )
+}
+
+function getHomePath(user) {
+  const roles = user?.roles || []
+  const names = roles.map((role) =>
+    typeof role === 'string' ? role : role.name
+  )
+
+  if (names.includes('admin')) return '/admin'
+  if (names.includes('hr')) return '/hr'
+  if (names.includes('manager')) return '/manager'
+  return '/dashboard'
 }

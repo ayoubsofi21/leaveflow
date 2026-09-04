@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\CalendarController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\LeaveTypeController;
+use App\Http\Controllers\Api\AdminController;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -22,7 +23,8 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-     Route::get('/leave-types', [LeaveTypeController::class, 'index']);
+     Route::get('/leave-types', [LeaveTypeController::class, 'index'])
+         ->middleware('permission:view own leave requests');
      Route::get(
         '/leave-requests',
         [LeaveRequestController::class, 'index']
@@ -31,7 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post(
         '/leave-requests',
         [LeaveRequestController::class, 'store']
-    );
+    )->middleware('permission:create leave requests');
 
     Route::get(
         '/leave-requests/{leaveRequest}',
@@ -48,17 +50,17 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get(
             '/leave-requests',
             [ManagerApprovalController::class, 'index']
-        );
+        )->middleware('role:manager|admin');
 
         Route::post(
             '/leave-requests/{leaveRequest}/approve',
             [ManagerApprovalController::class, 'approve']
-        );
+        )->middleware('role:manager|admin');
 
         Route::post(
             '/leave-requests/{leaveRequest}/reject',
             [ManagerApprovalController::class, 'reject']
-        );
+        )->middleware('role:manager|admin');
     });
        // HR
     Route::prefix('hr')->group(function () {
@@ -66,17 +68,17 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get(
             '/leave-requests',
             [HrApprovalController::class, 'index']
-        );
+        )->middleware('role:hr|admin');
 
         Route::post(
             '/leave-requests/{leaveRequest}/approve',
             [HrApprovalController::class, 'approve']
-        );
+        )->middleware('role:hr|admin');
 
         Route::post(
             '/leave-requests/{leaveRequest}/reject',
             [HrApprovalController::class, 'reject']
-        );
+        )->middleware('role:hr|admin');
     });
     // Employee dashboard
     Route::get(
@@ -90,15 +92,31 @@ Route::middleware('auth:sanctum')->group(function () {
         [LeaveBalanceController::class, 'index']
     );
 
+    Route::put(
+        '/hr/leave-balances/{balance}',
+        [LeaveBalanceController::class, 'update']
+    )->middleware('permission:manage leave quotas');
+    Route::get(
+        '/hr/leave-balances',
+        [LeaveBalanceController::class, 'all']
+    )->middleware('permission:manage leave quotas');
+
+    Route::prefix('admin')->middleware('role:admin')->group(function () {
+        Route::get('/users', [AdminController::class, 'users']);
+        Route::put('/users/{user}', [AdminController::class, 'updateUser']);
+        Route::get('/roles', [AdminController::class, 'roles']);
+        Route::get('/permissions', [AdminController::class, 'permissions']);
+    });
+
     // Manager team calendar
     Route::get(
         '/calendar/team',
         [CalendarController::class, 'team']
-    );
+    )->middleware('role:manager|admin');
     Route::get(
     '/calendar/all',
     [CalendarController::class, 'all']
-    );
+    )->middleware('role:hr|admin');
 
     Route::prefix('notifications')->group(function () {
 
