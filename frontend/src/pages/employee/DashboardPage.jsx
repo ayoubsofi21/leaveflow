@@ -67,11 +67,13 @@ function DashboardPage() {
   }
 
   const statistics = useMemo(() => {
+    const values = dashboard?.statistics || dashboard || {}
+
     return {
-      total: dashboard?.total_requests || 0,
-      pending: dashboard?.pending_requests || 0,
-      approved: dashboard?.approved_requests || 0,
-      rejected: dashboard?.rejected_requests || 0,
+      total: values.total_requests || 0,
+      pending: values.pending_requests || 0,
+      approved: values.approved_requests || 0,
+      rejected: values.rejected_requests || 0,
     }
   }, [dashboard])
 

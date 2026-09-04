@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             LeaveTypeSeeder::class,
             RolePermissionSeeder::class,
             UserSeeder::class,
+            DemoDataSeeder::class,
         ]);
     }
 }

@@ -48,22 +48,24 @@ function App() {
             path="*"
             element={<Navigate to="/dashboard" replace />}
           />
-            <Route
-              path="/requests/new"
-              element={
-                <AppLayout>
-                  <NewRequestPage />
-                </AppLayout>
-              }
-            />
-            <Route
-              path="/requests"
-              element={
-                <AppLayout>
-                  <MyRequestsPage />
-                </AppLayout>
-              }
-            />  
+            <Route element={<ProtectedRoute />}>
+              <Route
+                path="/requests/new"
+                element={
+                  <AppLayout>
+                    <NewRequestPage />
+                  </AppLayout>
+                }
+              />
+              <Route
+                path="/requests"
+                element={
+                  <AppLayout>
+                    <MyRequestsPage />
+                  </AppLayout>
+                }
+              />
+            </Route>
             <Route
                 element={
                   <ProtectedRoute roles={['manager']} />
@@ -92,22 +94,26 @@ function App() {
                   }
                 />
               </Route>
-               <Route
-                  path="/hr/calendar"
-                  element={
-                    <AppLayout>
-                      <CalendarPage />
-                    </AppLayout>
-                  }
-                />
                 <Route
-                  path="/hr/reports"
-                  element={
-                    <AppLayout>
-                      <ReportsPage />
-                    </AppLayout>
-                  }
-                />
+                  element={<ProtectedRoute roles={['hr', 'admin']} />}
+                >
+                  <Route
+                    path="/hr/calendar"
+                    element={
+                      <AppLayout>
+                        <CalendarPage />
+                      </AppLayout>
+                    }
+                  />
+                  <Route
+                    path="/hr/reports"
+                    element={
+                      <AppLayout>
+                        <ReportsPage />
+                      </AppLayout>
+                    }
+                  />
+                </Route>
         </Routes>
       </AuthProvider>
     </BrowserRouter>

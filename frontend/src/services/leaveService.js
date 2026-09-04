@@ -1,6 +1,10 @@
 import api from './api'
 
 export const leaveService = {
+  getLeaveTypes() {
+    return api.get('/leave-types')
+  },
+
   getRequests() {
     return api.get('/leave-requests')
   },

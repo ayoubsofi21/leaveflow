@@ -9,19 +9,16 @@ class DepartmentSeeder extends Seeder
 {
     public function run(): void
     {
-        Department::create([
+        Department::updateOrCreate(['code' => 'ADMIN'], [
             'name' => 'Administration',
-            'code' => 'ADMIN',
         ]);
 
-        Department::create([
+        Department::updateOrCreate(['code' => 'RH'], [
             'name' => 'Ressources Humaines',
-            'code' => 'RH',
         ]);
 
-        Department::create([
+        Department::updateOrCreate(['code' => 'IT'], [
             'name' => 'Informatique',
-            'code' => 'IT',
         ]);
     }
 }

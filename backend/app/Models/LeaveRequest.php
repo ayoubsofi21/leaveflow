@@ -16,6 +16,7 @@ class LeaveRequest extends Model
         'end_date',
         'period_type',
         'reason',
+        'attachment',
         'duration',
         'status',
     ];
@@ -37,5 +38,10 @@ class LeaveRequest extends Model
     public function leaveType()
     {
         return $this->belongsTo(LeaveType::class);
+    }
+
+    public function replacementPlan()
+    {
+        return $this->hasOne(ReplacementPlan::class);
     }
 }

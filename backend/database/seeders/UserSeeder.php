@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $informatique = Department::where('code', 'INFO')->first();
+        $informatique = Department::where('code', 'IT')->first();
         $administration = Department::where('code', 'ADMIN')->first();
 
         $users = [
@@ -46,15 +46,20 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($users as $data) {
-            $user = User::create([
+            $user = User::updateOrCreate(['email' => $data['email']], [
                 'first_name' => $data['first_name'],
                 'last_name' => $data['last_name'],
                 'email' => $data['email'],
                 'password' => Hash::make('password'),
                 'department_id' => $data['department_id'],
+                'position' => ucfirst($data['role']),
             ]);
 
-            $user->assignRole($data['role']);
+            $user->syncRoles([$data['role']]);
         }
+
+        $manager = User::where('email', 'manager@enaa.ma')->first();
+        User::whereIn('email', ['employee@enaa.ma', 'trainer@enaa.ma'])
+            ->update(['manager_id' => $manager?->id]);
     }
 }

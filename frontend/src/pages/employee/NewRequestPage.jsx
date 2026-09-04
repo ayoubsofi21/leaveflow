@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,7 +17,6 @@ import { leaveService } from '../../services/leaveService'
 import { PERIOD_TYPES } from '../../utils/constants'
 
 function NewRequestPage() {
-  const navigate = useNavigate()
   const { user } = useAuth()
 
   const [step, setStep] = useState(1)
@@ -48,64 +47,26 @@ function NewRequestPage() {
   useEffect(() => {
   const loadData = async () => {
     try {
-      setLoadingTypes(true)
+      const [typesResponse, balanceResponse] = await Promise.all([
+        leaveService.getLeaveTypes(),
+        leaveService.getBalances(),
+      ])
 
-      const response = await leaveService.getLeaveTypes()
+      const types = typesResponse.data?.data || typesResponse.data || []
+      const balanceData = balanceResponse.data?.data || balanceResponse.data || []
 
-      const data = response.data?.data || response.data || []
-
-      setLeaveTypes(data)
-    } catch (err) {
-      console.error(err)
+      setLeaveTypes(Array.isArray(types) ? types : [])
+      setBalances(Array.isArray(balanceData) ? balanceData : [])
+    } catch (error) {
+      console.error(error)
       setError(
         'Impossible de charger les types de congés.'
       )
-    } finally {
-      setLoadingTypes(false)
     }
   }
 
   loadData()
 }, [])
-
-  async function loadInitialData() {
-    try {
-      /*
-       * Ton endpoint /leave-balances est déjà disponible.
-       *
-       * Pour les types de congé, on utilise les types présents
-       * dans les balances lorsque possible.
-       *
-       * Si tu n'as pas encore créé l'endpoint public GET /leave-types,
-       * cette logique évite de bloquer la page.
-       */
-      const balanceResponse = await leaveService.getBalances()
-
-      const balanceData =
-        balanceResponse.data?.data ||
-        balanceResponse.data ||
-        []
-
-      const normalizedBalances = Array.isArray(balanceData)
-        ? balanceData
-        : []
-
-      setBalances(normalizedBalances)
-
-      const types = normalizedBalances
-        .map((balance) =>
-          balance.leave_type || balance.leaveType
-        )
-        .filter(Boolean)
-
-      setLeaveTypes(uniqueById(types))
-    } catch (err) {
-      console.error(err)
-      setError(
-        'Impossible de charger les informations nécessaires.'
-      )
-    }
-  }
 
   function updateField(field, value) {
     setForm((current) => ({
@@ -1365,16 +1326,6 @@ function SuccessState() {
 /* =========================================================
    HELPERS
 ========================================================= */
-
-function uniqueById(items) {
-  return items.filter(
-    (item, index, array) =>
-      index ===
-      array.findIndex(
-        (other) => other.id === item.id
-      )
-  )
-}
 
 function formatDisplayDate(date) {
   if (!date) return '-'

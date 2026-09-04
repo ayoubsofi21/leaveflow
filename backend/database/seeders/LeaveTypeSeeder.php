@@ -9,9 +9,8 @@ class LeaveTypeSeeder extends Seeder
 {
     public function run(): void
     {
-        LeaveType::create([
+        LeaveType::updateOrCreate(['code' => 'PAID'], [
             'name' => 'Congés payés',
-            'code' => 'PAID',
             'description' => 'Congés annuels payés',
             'requires_document' => false,
             'requires_balance' => true,
@@ -19,9 +18,8 @@ class LeaveTypeSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        LeaveType::create([
+        LeaveType::updateOrCreate(['code' => 'SICK'], [
             'name' => 'Congé maladie',
-            'code' => 'SICK',
             'description' => 'Congé pour raison médicale',
             'requires_document' => true,
             'requires_balance' => false,
@@ -29,9 +27,8 @@ class LeaveTypeSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        LeaveType::create([
+        LeaveType::updateOrCreate(['code' => 'MARRIAGE'], [
             'name' => 'Congé mariage',
-            'code' => 'MARRIAGE',
             'description' => 'Congé exceptionnel mariage',
             'requires_document' => true,
             'requires_balance' => false,
@@ -39,9 +36,8 @@ class LeaveTypeSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        LeaveType::create([
+        LeaveType::updateOrCreate(['code' => 'BIRTH'], [
             'name' => 'Congé naissance',
-            'code' => 'BIRTH',
             'description' => 'Congé exceptionnel naissance',
             'requires_document' => true,
             'requires_balance' => false,
@@ -49,9 +45,8 @@ class LeaveTypeSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        LeaveType::create([
+        LeaveType::updateOrCreate(['code' => 'ABSENCE'], [
             'name' => 'Autorisation d’absence',
-            'code' => 'ABSENCE',
             'description' => 'Autorisation exceptionnelle d’absence',
             'requires_document' => false,
             'requires_balance' => false,

@@ -14,7 +14,7 @@ class LeaveBalance extends Model
         'user_id',
         'leave_type_id',
         'year',
-        'allocated_days',
+        'total_days',
         'used_days',
         'remaining_days',
     ];
@@ -23,7 +23,7 @@ class LeaveBalance extends Model
     {
         return [
             'year' => 'integer',
-            'allocated_days' => 'decimal:2',
+            'total_days' => 'decimal:2',
             'used_days' => 'decimal:2',
             'remaining_days' => 'decimal:2',
         ];

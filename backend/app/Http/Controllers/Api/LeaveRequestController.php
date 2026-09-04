@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\LeaveRequest;
+use App\Models\LeaveType;
+use App\Models\ReplacementPlan;
 use App\Services\LeaveCalculatorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,6 +13,39 @@ use App\Notifications\LeaveRequestStatusNotification;
 
 class LeaveRequestController extends Controller
 {
+    public function index(Request $request): JsonResponse
+    {
+        $requests = LeaveRequest::with([
+            'leaveType',
+            'replacementPlan.replacementUser',
+        ])
+            ->where('user_id', $request->user()->id)
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'data' => $requests,
+        ]);
+    }
+
+    public function show(
+        Request $request,
+        LeaveRequest $leaveRequest
+    ): JsonResponse {
+        abort_unless(
+            $leaveRequest->user_id === $request->user()->id,
+            403,
+            'Vous ne pouvez pas consulter cette demande.'
+        );
+
+        return response()->json([
+            'data' => $leaveRequest->load([
+                'leaveType',
+                'replacementPlan.replacementUser',
+            ]),
+        ]);
+    }
+
     /**
      * Create a leave request
      */
@@ -27,6 +62,11 @@ class LeaveRequestController extends Controller
                 'in:full_day,morning,afternoon',
             ],
             'reason' => ['nullable', 'string', 'max:1000'],
+            'attachment' => ['nullable', 'file', 'max:5120', 'mimes:pdf,jpg,jpeg,png'],
+            'replacement_plan.plan_type' => ['nullable', 'in:replacement,makeup'],
+            'replacement_plan.replacement_user_id' => ['nullable', 'exists:users,id'],
+            'replacement_plan.makeup_date' => ['nullable', 'date'],
+            'replacement_plan.description' => ['nullable', 'string', 'max:1000'],
         ]);
 
         $duration = $calculator->calculate(
@@ -35,16 +75,39 @@ class LeaveRequestController extends Controller
             $data['period_type']
         );
 
+        $user = $request->user();
+        $leaveType = LeaveType::findOrFail($data['leave_type_id']);
+
+        if ($leaveType->requires_document && !$request->hasFile('attachment')) {
+            return response()->json([
+                'message' => 'Un justificatif est obligatoire pour ce type de congé.',
+                'errors' => [
+                    'attachment' => ['Un justificatif est obligatoire pour ce type de congé.'],
+                ],
+            ], 422);
+        }
+
         $leaveRequest = LeaveRequest::create([
-            'user_id' => $request->user()->id,
+            'user_id' => $user->id,
             'leave_type_id' => $data['leave_type_id'],
             'start_date' => $data['start_date'],
             'end_date' => $data['end_date'],
             'period_type' => $data['period_type'],
             'reason' => $data['reason'] ?? null,
+            'attachment' => $request->hasFile('attachment')
+                ? $request->file('attachment')->store('leave-attachments')
+                : null,
             'duration' => $duration,
             'status' => 'pending_manager',
         ]);
+
+        if (!empty($data['replacement_plan'])) {
+            ReplacementPlan::create([
+                'leave_request_id' => $leaveRequest->id,
+                ...$data['replacement_plan'],
+            ]);
+        }
+
         if ($user->manager) {
             $user->manager->notify(
                 new LeaveRequestStatusNotification(
