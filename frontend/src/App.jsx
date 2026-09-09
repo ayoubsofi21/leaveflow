@@ -20,8 +20,10 @@ import CalendarPage from './pages/hr/CalendarPage'
 import ReportsPage from './pages/hr/ReportsPage'
 import AdminPage from './pages/admin/AdminPage'
 import QuotasPage from './pages/hr/QuotasPage'
+import DisplayUsers from './pages/hr/DisplayUsers'
 function App() {
   return (
+    <>
     <BrowserRouter>
       <AuthProvider>
         <Routes>
@@ -134,9 +136,12 @@ function App() {
                   }
                 />
               </Route>
+              
         </Routes>
       </AuthProvider>
+      <Route path="/displayUserAp" element={<DisplayUsers />} />
     </BrowserRouter>
+</>
   )
 }
 

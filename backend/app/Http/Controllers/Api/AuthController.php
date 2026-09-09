@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use App\Models\User;
-
 class AuthController extends Controller
 {
     /**
@@ -47,33 +46,35 @@ class AuthController extends Controller
             'user' => $this->userData($user->load('department')),
         ], 201);
     }
-    public function login(Request $request): JsonResponse
+  
+
+    public function login(Request $request)
     {
-        $credentials = $request->validate([
+        $request->validate([
             'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
+            'password' => ['required'],
         ]);
 
-        $user = User::with('department')
-            ->where('email', $credentials['email'])
-            ->first();
+        $user = User::where('email', $request->email)->first();
 
-        if (!$user || !Hash::check($credentials['password'], $user->password)) {
-            throw ValidationException::withMessages([
-                'email' => ['Les identifiants sont incorrects.'],
-            ]);
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            return response()->json([
+                'message' => 'Email ou mot de passe incorrect.'
+            ], 401);
         }
 
-        // Supprimer les anciens tokens
-        $user->tokens()->delete();
-
-        $token = $user->createToken('enaa-leave-token')->plainTextToken;
+        $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
             'message' => 'Connexion réussie.',
+            'user' => [
+                'id' => $user->id,
+                'first_name' => $user->first_name,
+                'last_name' => $user->last_name,
+                'email' => $user->email,
+                'role' => $user->getRoleNames()->first(),
+            ],
             'token' => $token,
-            'token_type' => 'Bearer',
-            'user' => $this->userData($user),
         ]);
     }
 

@@ -1232,3 +1232,6 @@ function EmptyState() {
 }
 
 export default HRDashboardPage
+
+import React from "react";
+

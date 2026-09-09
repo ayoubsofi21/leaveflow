@@ -23,6 +23,7 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
+
      Route::get('/leave-types', [LeaveTypeController::class, 'index'])
          ->middleware('permission:view own leave requests');
      Route::get(
@@ -142,3 +143,5 @@ Route::middleware('auth:sanctum')->group(function () {
 
     });
 });
+
+Route::get('/displayUserAp',[LeaveRequestController::class,"display"]);

@@ -173,4 +173,11 @@ class LeaveRequestController extends Controller
             'duration' => $duration,
         ]);
     }
+    public function display(request $request):JsonResponse{
+        $users=LeaveRequest::with('user')->where('status','approved')->get();
+        return response()->json([
+            "message"=>"success",
+            "data"=>$users
+        ]);
+    }
 }

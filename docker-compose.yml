@@ -23,6 +23,8 @@ services:
         condition: service_healthy
     networks:
       - enaa-network
+    env_file:
+      - ./backend/.env
 
   frontend:
     build:

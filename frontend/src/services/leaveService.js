@@ -104,4 +104,7 @@ export const leaveService = {
   markAllNotificationsAsRead() {
     return api.post('/notifications/read-all')
   },
+  DisplayUseProvideStatus(){
+    return api.get("/displayUserAp")
+  }
 }
